@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.cpp text
+*.hpp text
+*.py text
+*.md text
+*.html text
+*.json text
+*.csv text
+*.mb binary
+*.u16 binary

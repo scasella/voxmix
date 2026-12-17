@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voxmix"
+version = "0.1.0"
+description = "Zero-weight online adaptive lossless compression for 3D microscopy & OME-Zarr v0.5"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Stephen Casella" }]
+requires-python = ">=3.11"
+keywords = [
+    "microscopy",
+    "ome-zarr",
+    "zarr",
+    "lossless-compression",
+    "bioimaging",
+    "3d-imaging",
+    "fluorescence",
+    "electron-microscopy",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: C++",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Topic :: Scientific/Engineering :: Image Processing",
+    "Topic :: System :: Archiving :: Compression",
+]
+dependencies = [
+    "numpy>=2.0",
+    "zarr>=3.0",
+]
+
+[project.optional-dependencies]
+bench = [
+    "blosc2>=3.0",
+    "tifffile>=2025.0",
+    "imagecodecs>=2025.0",
+]
+dev = [
+    "pytest>=8.0",
+    "blosc2>=3.0",
+]
+
+[project.urls]
+Homepage = "https://scasella.github.io/voxmix/"
+Repository = "https://github.com/scasella/voxmix"
+Issues = "https://github.com/scasella/voxmix/issues"
+
+[project.scripts]
+voxmix = "voxmix.__main__:main"
+
+[project.entry-points."zarr.codecs"]
+"voxmix.mixlab_v1" = "voxmix:MixLabCodec"
+"voxmix.contextlab_v1" = "voxmix:ContextLabCodec"
+"zarrlab.mixlab_v1" = "voxmix:ZarrLabMixCodec"
+"zarrlab.contextlab_v1" = "voxmix:ZarrLabContextCodec"
+"zarrlab.blosc2_zstd9_v1" = "voxmix:Blosc2Codec"
+
+[tool.setuptools]
+packages = ["voxmix"]
+
+[tool.setuptools.package-data]
+voxmix = ["_frozen/*.cpp", "_frozen/*.hpp"]

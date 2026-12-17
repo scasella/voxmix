@@ -1,0 +1,16 @@
+Documentation, Technical Reports, Essay, and Figures License
+
+Unless otherwise noted, the narrative prose, technical reports, benchmark
+summaries, and original visual figures in this repository (including README.md,
+launch/ESSAY.md, and docs/index.html) are licensed under the Creative Commons
+Attribution 4.0 International License (CC BY 4.0):
+
+  https://creativecommons.org/licenses/by/4.0/
+
+Copyright (c) 2026 Stephen Casella.
+
+Software source code in this repository is separately licensed under the MIT
+License (see LICENSE). Third-party microscopy datasets referenced by URL or
+manifest remain governed exclusively by their respective upstream provider
+terms and licenses (see DATA_AND_CREDITS.md). No microscopy pixels are
+redistributed in this repository.
